@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forgive me, Doraemon? 🥺</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #0096da, #00bfff);
+            overflow: hidden;
+            transition: background 0.5s;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 2px solid rgba(255,255,255,0.4);
+            border-radius: 30px;
+            padding: 30px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            width: 320px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .img-container {
+            width: 100%;
+            height: 180px;
+            overflow: hidden;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            background: white; /* Contrast for the image */
+        }
+
+        .doraemon-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: bottom; /* Focuses on the face peeking up */
+        }
+
+        h1 { font-size: 1.6rem; margin: 10px 0; font-weight: 800; }
+        p { font-size: 1rem; line-height: 1.4; margin-bottom: 25px; }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            height: 60px;
+        }
+
+        button {
+            padding: 12px 30px;
+            border-radius: 50px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.1s ease;
+        }
+
+        #yesBtn {
+            background: #ffe211; /* Bell Yellow */
+            color: #333;
+            z-index: 1000;
+        }
+
+        #noBtn {
+            background: #f13b3e; /* Collar Red */
+            color: white;
+            position: fixed;
+            z-index: 999;
+        }
+
+        .success-msg {
+            font-size: 3rem;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="card">
+        <div class="img-container">
+            <img src="doraemon.jpg" alt="🥺" class="doraemon-img">
+        </div>
+        
+        <h1 id="title">Hey, my Doraemon... 🥺</h1>
+        <p>I know I messed up. Can you please use your <b>"Forgiveness Gadget"</b> and accept my sorry?</p>
+        
+        <div class="btn-group">
+            <button id="yesBtn" onclick="accepted()">Yes</button>
+            <button id="noBtn" onmouseover="dodge()" onclick="dodge()">No</button>
+        </div>
+    </div>
+
+    <script>
+        let scale = 1;
+
+        function dodge() {
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+            
+            // Randomly move within the viewport
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+
+            // Make the Yes button bigger and more dominant
+            scale += 0.4;
+            yesBtn.style.transform = `scale(${scale})`;
+            
+            // Change title text
+            document.getElementById('title').innerText = "Please say Yes! 😭";
+        }
+
+        function accepted() {
+            const card = document.getElementById('card');
+            document.body.style.background = "#ff7eb3"; // Success Pink
+            
+            card.innerHTML = `
+                <div class="img-container">
+                    <img src="doraemon.jpg" alt="🥰" class="doraemon-img">
+                </div>
+                <h1 class="success-msg">YAY! 🥰</h1>
+                <p>I knew my Doraemon was the best!<br>I promise to be better.</p>
+                <button onclick="location.reload()" style="background: white; color: #ff7eb3; margin-top:10px;">Close</button>
+            `;
+        }
+    </script>
+</body>
+</html>
